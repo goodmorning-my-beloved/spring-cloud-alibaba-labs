@@ -1,0 +1,13 @@
+server:
+  port: 18080
+
+lesson:
+  hello:
+    enabled: true
+    prefix: "auto-config bean is ready"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,beans,conditions

@@ -1,0 +1,16 @@
+server:
+  port: 18091
+
+spring:
+  application:
+    name: zookeeper-lock-demo
+
+lesson:
+  zookeeper:
+    connect-string: ${ZK_ADDR:127.0.0.1:2181}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

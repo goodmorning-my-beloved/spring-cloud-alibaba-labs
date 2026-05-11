@@ -1,0 +1,27 @@
+server:
+  port: 18086
+
+spring:
+  application:
+    name: stream-rabbit-demo
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+  cloud:
+    function:
+      definition: demoConsumer
+    stream:
+      bindings:
+        demo-out-0:
+          destination: sca-demo-topic
+        demoConsumer-in-0:
+          destination: sca-demo-topic
+          group: lesson-consumer
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,bindings

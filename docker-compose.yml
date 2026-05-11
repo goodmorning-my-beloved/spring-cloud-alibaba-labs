@@ -1,0 +1,52 @@
+services:
+  nacos:
+    image: nacos/nacos-server:v2.3.2
+    container_name: sca-labs-nacos
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "false"
+      JVM_XMS: 256m
+      JVM_XMX: 512m
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8848/nacos/"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  sentinel-dashboard:
+    image: bladex/sentinel-dashboard:1.8.8
+    container_name: sca-labs-sentinel
+    ports:
+      - "8858:8858"
+
+  redis:
+    image: redis:7.2
+    container_name: sca-labs-redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: sca-labs-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  zookeeper:
+    image: zookeeper:3.9
+    container_name: sca-labs-zookeeper
+    ports:
+      - "2181:2181"
+
+  seata:
+    image: seataio/seata-server:2.0.0
+    container_name: sca-labs-seata
+    environment:
+      SEATA_PORT: 8091
+      STORE_MODE: file
+    ports:
+      - "8091:8091"
+      - "7091:7091"
